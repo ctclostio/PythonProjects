@@ -1,5 +1,5 @@
 import string
-import random
+import secrets
 from typing import List
 
 def generate_password(length: int, include_uppercase: bool, include_lowercase: bool,
@@ -31,7 +31,7 @@ def generate_password(length: int, include_uppercase: bool, include_lowercase: b
         raise ValueError("At least one character set must be included.")
 
     all_chars = "".join(char_sets)
-    password = "".join(random.choice(all_chars) for _ in range(length))
+    password = "".join(secrets.choice(all_chars) for _ in range(length))
     return password
 
 def assess_password_strength(password: str) -> str:
