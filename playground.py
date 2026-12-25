@@ -50,9 +50,6 @@ def register():
         email = request.form['email']
         password = request.form['password']
 
-        # Hash password
-        hashed_password = generate_password_hash(password, method='sha256')
-
         # Create new user instance
         new_user = User(username=username, email=email)
         new_user.set_password(password)
