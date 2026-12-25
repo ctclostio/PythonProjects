@@ -63,23 +63,35 @@ class Calculator:
 
     # Method to append a value to the expression when a button is pressed
     def append_expression(self, value):
-        self.expression += str(value)  # Add the value to the expression string
+        # Add the value to whatever is in the entry, so typed and clicked input combine
+        self.set_expression(self.expression_entry.get() + str(value))
         self.result_var.set(self.expression)  # Update the result_var to display the current expression
+
+    # Method to keep the expression string and the entry widget in step
+    def set_expression(self, expression):
+        self.expression = expression
+        self.expression_entry.delete(0, tk.END)
+        self.expression_entry.insert(tk.END, expression)
 
     # Method to evaluate the expression and display the result
     def calculate(self):
+        self.expression = self.expression_entry.get()  # Pick up anything typed into the entry
         try:
+            # The entry accepts any text, so only let arithmetic through to eval
+            # ('e' is needed for large results such as 1e+17)
+            if not set(self.expression) <= set("0123456789.+-*/()e "):
+                raise ValueError("not an arithmetic expression")
             # Evaluate the expression using Python's eval function
             result = str(eval(self.expression))
             self.result_var.set(result)  # Display the result
-            self.expression = result  # Update the expression to the result for further calculations
+            self.set_expression(result)  # Update the expression to the result for further calculations
         except Exception as e:
             self.result_var.set("Error")  # Display an error message if evaluation fails
-            self.expression = ""  # Reset the expression
+            self.set_expression("")  # Reset the expression
 
     # Method to clear the current expression and result display
     def clear(self):
-        self.expression = ""  # Reset the expression to an empty string
+        self.set_expression("")  # Reset the expression to an empty string
         self.result_var.set(self.expression)  # Update the result_var to clear the display
 
 # The Calculator function inherently understands and correctly applies the order of operations according to standard mathematical rules.
