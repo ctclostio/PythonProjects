@@ -53,6 +53,10 @@ def assess_password_strength(password: str) -> str:
         str: The strength of the password ('Weak', 'Moderate', 'Strong', 'Very Strong').
     """
     length_criteria = len(password) >= 8
+    # A short password is weak whatever characters it mixes
+    if not length_criteria:
+        return 'Weak'
+
     uppercase_criteria = any(char.isupper() for char in password)
     lowercase_criteria = any(char.islower() for char in password)
     digit_criteria = any(char.isdigit() for char in password)
