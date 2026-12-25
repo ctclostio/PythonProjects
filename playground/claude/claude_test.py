@@ -1,9 +1,7 @@
 import anthropic
 
-client = anthropic.Anthropic(
-    # defaults to os.environ.get("ANTHROPIC_API_KEY")
-    api_key="sk-ant-api03-daYPpClDtjV0BzFQZ8EVNL3MkgK1Ztxo0hMaK6iNuB5EaLkUHsoTCaPsepc_YOC-GggXFKpPp2PHKlqgXzF0Pw-NNRgdg",
-)
+# Reads the key from the ANTHROPIC_API_KEY environment variable
+client = anthropic.Anthropic()
 
 message = client.messages.create(
     model="claude-3-opus-20240229",

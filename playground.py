@@ -2,6 +2,7 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
+from sqlalchemy.exc import IntegrityError
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
 import os
 
@@ -50,16 +51,17 @@ def register():
         email = request.form['email']
         password = request.form['password']
 
-        # Hash password
-        hashed_password = generate_password_hash(password, method='sha256')
-
         # Create new user instance
         new_user = User(username=username, email=email)
         new_user.set_password(password)
 
         # Add new user to database
         db.session.add(new_user)
-        db.session.commit()
+        try:
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            return 'Username or email already taken'
 
         # Redirect to login page
         return redirect(url_for('login'))
@@ -97,5 +99,6 @@ def logout():
 
 # Main entry point
 if __name__ == '__main__':
-    db.create_all()
+    with app.app_context():
+        db.create_all()
     app.run(debug=True)
