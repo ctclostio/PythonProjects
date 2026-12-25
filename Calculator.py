@@ -1,6 +1,7 @@
 # A simple calculator application using Tkinter
 # by Clayton Clostio
 # ad lib
+import re
 import tkinter as tk
 
 class Calculator:
@@ -81,8 +82,10 @@ class Calculator:
             # ('e' is needed for large results such as 1e+17)
             if not set(self.expression) <= set("0123456789.+-*/()e "):
                 raise ValueError("not an arithmetic expression")
+            # Drop leading zeros (05 -> 5), which Python rejects as a syntax error
+            expression = re.sub(r"(?<![\d.])0+(?=\d)", "", self.expression)
             # Evaluate the expression using Python's eval function
-            result = str(eval(self.expression))
+            result = str(eval(expression))
             self.result_var.set(result)  # Display the result
             self.set_expression(result)  # Update the expression to the result for further calculations
         except Exception as e:
