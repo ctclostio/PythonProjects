@@ -15,7 +15,10 @@ def generate_password(length: int, include_uppercase: bool, include_lowercase: b
         include_special_chars (bool): Whether to include special characters.
 
     Returns:
-        str: The generated password.
+        str: The generated password, with at least one character from each included set.
+
+    Raises:
+        ValueError: If no set is included, or the length is too short to fit one of each.
     """
     char_sets: List[str] = []
     if include_uppercase:
@@ -29,10 +32,15 @@ def generate_password(length: int, include_uppercase: bool, include_lowercase: b
 
     if not char_sets:
         raise ValueError("At least one character set must be included.")
+    if length < len(char_sets):
+        raise ValueError(f"Password length must be at least {len(char_sets)} for the selected character types.")
 
     all_chars = "".join(char_sets)
-    password = "".join(secrets.choice(all_chars) for _ in range(length))
-    return password
+    # Redraw until every selected set appears, so all valid passwords stay equally likely
+    while True:
+        password = "".join(secrets.choice(all_chars) for _ in range(length))
+        if all(any(char in char_set for char in password) for char_set in char_sets):
+            return password
 
 def assess_password_strength(password: str) -> str:
     """
