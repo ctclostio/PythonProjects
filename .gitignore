@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+
+# Local databases (playground.py keeps its users in one)
+*.db
+
+# API keys and other local settings
+.env
