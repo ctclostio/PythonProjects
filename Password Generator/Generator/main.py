@@ -4,18 +4,32 @@ from tkinter import ttk
 # Import the generator module that contains the password generation logic
 import generator
 
+# Function to clear the previous result and show why no password was generated
+def show_error(message):
+    password_entry.delete(0, tk.END)
+    strength_label.config(text="Password Strength:")
+    recommendation_label.config(text=message, foreground="red")
+
 # Function to generate a password and update the GUI with the result
 def generate_password():
     # Retrieve user inputs from the GUI
-    length = int(length_entry.get())
+    try:
+        length = int(length_entry.get())
+    except ValueError:
+        show_error("Please enter the password length as a whole number.")
+        return
     include_uppercase = uppercase_var.get()
     include_lowercase = lowercase_var.get()
     include_digits = digits_var.get()
     include_special_chars = special_chars_var.get()
 
     # Generate the password using the user's preferences
-    password = generator.generate_password(length, include_uppercase, include_lowercase,
-                                           include_digits, include_special_chars)
+    try:
+        password = generator.generate_password(length, include_uppercase, include_lowercase,
+                                               include_digits, include_special_chars)
+    except ValueError as error:
+        show_error(str(error))
+        return
     # Clear the password entry field and insert the new password
     password_entry.delete(0, tk.END)
     password_entry.insert(0, password)

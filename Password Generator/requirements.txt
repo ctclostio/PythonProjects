@@ -1,2 +1,2 @@
-A file listing projects and their dependencies
+# A file listing projects and their dependencies
 
